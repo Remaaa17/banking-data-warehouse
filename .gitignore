@@ -1,0 +1,16 @@
+# Data is downloaded or generated, never committed
+data/
+
+# Python
+__pycache__/
+
+# Visual Studio and SSIS
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.ispac
+
+# Local installation helpers
+setup/
