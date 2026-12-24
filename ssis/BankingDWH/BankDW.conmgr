@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:ObjectName="BankDW" DTS:DTSID="{A35C8BA1-66EF-56EB-B8C4-F8C0FA04F0C5}" DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=BankDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

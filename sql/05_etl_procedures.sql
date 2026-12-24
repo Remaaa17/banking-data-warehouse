@@ -161,6 +161,20 @@ DECLARE @Rows bigint = CASE @SourceName
 INSERT INTO etl.FileLog (SourceName, FileName, BatchId, RowsLoaded)
 VALUES (@SourceName, @FileName, @BatchId, @Rows);
 GO
+/* Returns the exchange rate dates that are still missing: from the day after the
+   last loaded date to the end of @ThroughMonth, and never later than today. */
+CREATE OR ALTER PROCEDURE etl.GetRateWindow
+    @ThroughMonth char(7)
+AS
+SET NOCOUNT ON;
+DECLARE @From date = (SELECT DATEADD(DAY, 1, LastValue) FROM etl.Watermark WHERE SourceName = 'ExchangeRates');
+DECLARE @To date = EOMONTH(CONVERT(date, REPLACE(@ThroughMonth, '_', '-') + '-01', 23));
+IF @To > CONVERT(date, SYSDATETIME()) SET @To = CONVERT(date, SYSDATETIME());
+
+SELECT CONVERT(varchar(10), @From, 23) AS FromDate,
+       CONVERT(varchar(10), @To, 23) AS ToDate,
+       CONVERT(bit, CASE WHEN @From <= @To THEN 1 ELSE 0 END) AS HasDates;
+GO
 /* Reads one JSON file into Bronze. @SourceName: FraudLabels, MccCodes or ExchangeRates. */
 CREATE OR ALTER PROCEDURE bronze.LoadJsonFile
     @SourceName varchar(30),

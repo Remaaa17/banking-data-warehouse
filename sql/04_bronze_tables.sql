@@ -11,18 +11,18 @@ DROP TABLE IF EXISTS bronze.MccCodes;
 DROP TABLE IF EXISTS bronze.ExchangeRates;
 GO
 CREATE TABLE bronze.Transactions (
-    id             varchar(50)   NULL,
-    date           varchar(50)   NULL,
-    client_id      varchar(50)   NULL,
-    card_id        varchar(50)   NULL,
-    amount         varchar(50)   NULL,
-    use_chip       varchar(50)   NULL,
-    merchant_id    varchar(50)   NULL,
+    id             nvarchar(50)  NULL,
+    date           nvarchar(50)  NULL,
+    client_id      nvarchar(50)  NULL,
+    card_id        nvarchar(50)  NULL,
+    amount         nvarchar(50)  NULL,
+    use_chip       nvarchar(50)  NULL,
+    merchant_id    nvarchar(50)  NULL,
     merchant_city  nvarchar(100) NULL,
     merchant_state nvarchar(100) NULL,
-    zip            varchar(50)   NULL,
-    mcc            varchar(50)   NULL,
-    errors         varchar(200)  NULL,
+    zip            nvarchar(50)  NULL,
+    mcc            nvarchar(50)  NULL,
+    errors         nvarchar(200) NULL,
     BatchId        int           NOT NULL,
     SourceFile     nvarchar(260) NOT NULL,
     LoadedAt       datetime2(0)  NOT NULL

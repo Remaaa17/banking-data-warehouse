@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="12/24/2026 6:30:00 AM" DTS:CreationName="Microsoft.Package" DTS:Description="Runs a full or an incremental load. Set LoadType and LoadThroughMonth in Project.params" DTS:DTSID="{E89DF4B2-13AF-5971-99CD-AFA140FB881B}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="16.0.5685.0" DTS:LocaleID="1033" DTS:ObjectName="Master" DTS:PackageType="5" DTS:ProtectionLevel="0" DTS:VersionBuild="1" DTS:VersionGUID="{8BFB4704-D2F8-5FC0-BA05-E112C32AD6BE}">
+<DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+
+<DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{E140E4DF-C602-500A-8F48-02C039903AF0}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="BatchId">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+</DTS:Variables>
+<DTS:Executables>
+<DTS:Executable DTS:refId="Package\Start batch" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{1389D58F-4680-5102-83D8-7D7EA3970DC0}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Start batch">
+<DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{A35C8BA1-66EF-56EB-B8C4-F8C0FA04F0C5}" SQLTask:SqlStatementSource="EXEC etl.StartBatch ?, ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"><SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="$Project::LoadType" SQLTask:ParameterDirection="Input" SQLTask:DataType="129" SQLTask:ParameterSize="-1" /><SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::BatchId" SQLTask:ParameterDirection="Output" SQLTask:DataType="3" SQLTask:ParameterSize="-1" /></SQLTask:SqlTaskData></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Empty the warehouse (full load only)" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{78396A6C-3B2D-5DE5-BF1C-8F54DD45AF28}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Empty the warehouse (full load only)">
+<DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{A35C8BA1-66EF-56EB-B8C4-F8C0FA04F0C5}" SQLTask:SqlStatementSource="EXEC etl.ResetForFullLoad" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"></SQLTask:SqlTaskData></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Load all layers" DTS:CreationName="STOCK:SEQUENCE" DTS:Description="Runs Bronze, Silver and Gold in order" DTS:DTSID="{224F73BB-85DD-556D-8094-15FFA73B27C1}" DTS:ExecutableType="STOCK:SEQUENCE" DTS:LocaleID="-1" DTS:ObjectName="Load all layers">
+<DTS:Variables />
+<DTS:Executables>
+<DTS:Executable DTS:refId="Package\Load all layers\Bronze files" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="CSV and JSON files" DTS:DTSID="{E25DC285-D74B-5D6F-9F54-18DB3A4A1153}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Bronze files">
+<DTS:Variables /><DTS:ObjectData><ExecutePackageTask><UseProjectReference>True</UseProjectReference><PackageName>Bronze_Files.dtsx</PackageName><ParameterAssignment><ParameterName>BatchId</ParameterName><BindedVariableOrParameterName>User::BatchId</BindedVariableOrParameterName></ParameterAssignment></ExecutePackageTask></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Load all layers\Bronze bank database" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Customers and cards" DTS:DTSID="{D39529FB-067B-55DA-AE55-744B2B70CAF0}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Bronze bank database">
+<DTS:Variables /><DTS:ObjectData><ExecutePackageTask><UseProjectReference>True</UseProjectReference><PackageName>Bronze_BankSource.dtsx</PackageName><ParameterAssignment><ParameterName>BatchId</ParameterName><BindedVariableOrParameterName>User::BatchId</BindedVariableOrParameterName></ParameterAssignment></ExecutePackageTask></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Load all layers\Bronze exchange rates" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Frankfurter API" DTS:DTSID="{A9B73A9A-025F-5AEF-9FE8-925ECD65D61F}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Bronze exchange rates">
+<DTS:Variables /><DTS:ObjectData><ExecutePackageTask><UseProjectReference>True</UseProjectReference><PackageName>Bronze_ExchangeRates.dtsx</PackageName><ParameterAssignment><ParameterName>BatchId</ParameterName><BindedVariableOrParameterName>User::BatchId</BindedVariableOrParameterName></ParameterAssignment></ExecutePackageTask></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Load all layers\Silver" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Clean data" DTS:DTSID="{8DD1852A-62E2-52F0-96B3-F289670F680A}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Silver">
+<DTS:Variables /><DTS:ObjectData><ExecutePackageTask><UseProjectReference>True</UseProjectReference><PackageName>Silver.dtsx</PackageName><ParameterAssignment><ParameterName>BatchId</ParameterName><BindedVariableOrParameterName>User::BatchId</BindedVariableOrParameterName></ParameterAssignment></ExecutePackageTask></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Load all layers\Gold" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Star schema" DTS:DTSID="{63BE8748-8D48-535A-8EBB-A67CA910A75D}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Gold">
+<DTS:Variables /><DTS:ObjectData><ExecutePackageTask><UseProjectReference>True</UseProjectReference><PackageName>Gold.dtsx</PackageName><ParameterAssignment><ParameterName>BatchId</ParameterName><BindedVariableOrParameterName>User::BatchId</BindedVariableOrParameterName></ParameterAssignment></ExecutePackageTask></DTS:ObjectData>
+</DTS:Executable>
+</DTS:Executables>
+<DTS:PrecedenceConstraints><DTS:PrecedenceConstraint DTS:refId="Package\Load all layers.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{D2D15603-67C4-5B4B-8462-54961A1ABC15}" DTS:From="Package\Load all layers\Bronze files" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Load all layers\Bronze bank database" />
+<DTS:PrecedenceConstraint DTS:refId="Package\Load all layers.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{CAB8911A-DDE2-5804-B071-5D3F7AA4C9E2}" DTS:From="Package\Load all layers\Bronze bank database" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\Load all layers\Bronze exchange rates" />
+<DTS:PrecedenceConstraint DTS:refId="Package\Load all layers.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{85534014-A5CD-520B-8786-734E5B0CA806}" DTS:From="Package\Load all layers\Bronze exchange rates" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\Load all layers\Silver" />
+<DTS:PrecedenceConstraint DTS:refId="Package\Load all layers.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{3DE4BF5A-A3A2-58E3-B6D1-024727025B22}" DTS:From="Package\Load all layers\Silver" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\Load all layers\Gold" />
+</DTS:PrecedenceConstraints>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Mark batch as succeeded" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{3E709BAE-06FB-5272-848B-01AC60BB7153}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Mark batch as succeeded">
+<DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{A35C8BA1-66EF-56EB-B8C4-F8C0FA04F0C5}" SQLTask:SqlStatementSource="EXEC etl.FinishBatch ?, 'Succeeded'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"><SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::BatchId" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" /></SQLTask:SqlTaskData></DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Mark batch as failed" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{38D5BC1B-9964-5B2C-BC5C-BB60756492DB}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Mark batch as failed">
+<DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{A35C8BA1-66EF-56EB-B8C4-F8C0FA04F0C5}" SQLTask:SqlStatementSource="EXEC etl.FinishBatch ?, 'Failed', N'A step failed. The SSIS execution log has the details.'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"><SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::BatchId" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" /></SQLTask:SqlTaskData></DTS:ObjectData>
+</DTS:Executable>
+</DTS:Executables>
+<DTS:PrecedenceConstraints><DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{28471CFE-2FAF-59A4-A45E-D1B253CF03D2}" DTS:From="Package\Start batch" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Empty the warehouse (full load only)" DTS:EvalOp="3" DTS:Expression='@[$Project::LoadType] == "Full"' />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{4DAE549F-D8B8-593C-B636-5ACE115A7D79}" DTS:From="Package\Start batch" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 1" DTS:To="Package\Load all layers" DTS:EvalOp="3" DTS:Expression='@[$Project::LoadType] != "Full"' />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{1D738849-692F-570A-924B-6667D68705DB}" DTS:From="Package\Empty the warehouse (full load only)" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 2" DTS:To="Package\Load all layers" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{38D6DAFE-08EE-557B-BD02-A09FA36C42AC}" DTS:From="Package\Load all layers" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\Mark batch as succeeded" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 4]" DTS:CreationName="" DTS:DTSID="{761F735E-7077-52FD-9492-398F57F55261}" DTS:From="Package\Load all layers" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 4" DTS:To="Package\Mark batch as failed" DTS:Value="1" />
+</DTS:PrecedenceConstraints>
+</DTS:Executable>
