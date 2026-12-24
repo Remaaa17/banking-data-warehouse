@@ -2,7 +2,7 @@
 
 A SQL Server data warehouse for card transactions, customers and exchange rates. Data from CSV files, JSON files and a separate SQL Server database passes through **Bronze, Silver and Gold** layers into a star schema for Power BI, with both a **full** and an **incremental** load.
 
-> **Project status: in progress.** The database layers and both load types work and are tested with sample data. The SSIS project (`ssis/BankingDWH.sln`, six packages) builds without errors, and its first full run is being tested. The Power BI report is next. See the [build plan](docs/plan.md).
+> **Project status: in progress.** The database layers and both load types work and are tested with sample data. The SSIS project (`ssis/BankingDWH.sln`, six packages) has completed its first full load with sample data and live exchange rates. The incremental load is tested in T-SQL and is being tested in SSIS. The Power BI report is next. See the [build plan](docs/plan.md).
 
 ## Architecture
 
