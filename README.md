@@ -60,26 +60,21 @@ flowchart LR
 
 **1. Prepare the files.** `split_data.py` splits the Kaggle files into one CSV and one JSON file per month, the way a bank system would deliver them.
 
-**2. Run the SSIS pipeline.** The `Master` package loads the three layers in order and records whether the run succeeded or failed. This is the last incremental load, so the step that empties the warehouse was skipped:
+**2. Run the SSIS pipeline.** The `Master` package loads the three layers in order and records whether the run succeeded or failed.:
 
-<img src="docs/pipeline/ssis_master.png" width="420" alt="Master package after a successful run">
+![The Master package explained](docs/pipeline/ssis_master_explained.png)
 
 **3. Bronze to Silver to Gold.** Rows in each layer after the three loads:
 
-![Rows in each layer](docs/pipeline/sql_layers.png)
+![Rows in each layer](docs/pipeline/sql_layers_explained.png)
 
-- Fraud labels become a column of `FactTransaction`, so they have no Gold table.
-- Merchant categories are loaded on every run, so Bronze has them three times and Silver keeps one of each.
-- Exchange rates grow in Gold because missing days, such as weekends, use the last known rate.
-- Customers, cards and categories have one extra row in Gold, for "Unknown".
+**4. Log every run.** One line for each load:
 
-**4. Log every run.** `s` is the run time in seconds:
-
-![Pipeline runs](docs/pipeline/sql_runs.png)
+![Pipeline runs](docs/pipeline/sql_runs_explained.png)
 
 **5. Check against the source.** Rows and amounts are equal in all 22 months:
 
-![Comparison with the source file](docs/pipeline/sql_check.png)
+![Comparison with the source file](docs/pipeline/sql_check_explained.png)
 
 **6. Report.** Power BI reads the views in the `report` schema.
 
