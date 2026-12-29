@@ -2,7 +2,7 @@
 
 A SQL Server data warehouse for card transactions, customers and exchange rates. Data from CSV files, JSON files and a separate SQL Server database passes through **Bronze, Silver and Gold** layers into a star schema for Power BI, with both a **full** and an **incremental** load.
 
-> **Project status: in progress.** The SSIS pipeline works from start to finish with sample data and live exchange rates, for both full and incremental loads. Next are the full Kaggle dataset and the Power BI report. See the [build plan](docs/plan.md).
+> **Project status: in progress.** The warehouse holds **2,554,758 transactions** (January 2018 to October 2019) from the Kaggle dataset, loaded by SSIS with one full and two incremental loads. The Power BI report is designed and is next to be connected to this data. See the [build plan](docs/plan.md).
 
 ## Architecture
 
@@ -16,7 +16,7 @@ flowchart LR
     B[Bronze<br/>data as received] --> S[Silver<br/>clean and typed]
     S --> G[Gold<br/>star schema]
     S -. bad rows .-> R[Rejected rows<br/>with a reason]
-    G -.-> P[Power BI<br/>planned]
+    G -.-> P[Power BI<br/>in progress]
 ```
 
 | Layer | What happens |
@@ -56,9 +56,21 @@ erDiagram
 - **Data quality:** invalid rows are stored with the reason they were rejected. Transactions without a fraud label show as "Unlabelled", not as "Not fraud".
 - **Missing rates:** weekends without an exchange rate use the last known one, and those rows are marked.
 
-## Test results
+## Results with the Kaggle data
 
-Runs of the `Master` package in Visual Studio with the sample data (24 and 29 December 2026):
+Runs of the `Master` package in Visual Studio on a laptop with 16 GB of memory (29 December 2026):
+
+| Run | New transactions | Total in Gold | Time |
+|---|---|---|---|
+| Full load, 2018 | 1,394,792 | 1,394,792 | 16 min |
+| Incremental, January to June 2019 | 690,010 | 2,084,802 | 3 min 46 s |
+| Incremental, July to October 2019 | 469,956 | 2,554,758 | 7 min 26 s |
+
+The row count and total amount were calculated separately from the original CSV file and compared with Gold. **All 22 months are equal**, with a total of $109,102,373.25. No rows were rejected, and every transaction was matched to a customer, card, merchant and category.
+
+## Test results with the sample data
+
+Runs of the `Master` package with a small invented sample, which also test the history and repeated loads (24 and 29 December 2026):
 
 | Run | New transactions | Total in Gold |
 |---|---|---|
@@ -93,7 +105,7 @@ You need **SSMS**, **Python 3.9 or later**, and SQL Server 2022 or later. The fr
    python data_prep\split_data.py
    ```
 
-3. In SSMS, run the files in the `sql` folder in order, from `01` to `08`.
+3. In SSMS, run the files in the `sql` folder in order, from `01` to `09`.
 4. Run `tests\01_check_setup.sql`, then `tests\02_test_pipeline.sql`. Every line should say **PASS**.
 
 To run the SSIS pipeline, install the **SSIS Projects 2022+** extension and open `ssis\BankingDWH.sln`:
@@ -101,6 +113,20 @@ To run the SSIS pipeline, install the **SSIS Projects 2022+** extension and open
 1. In *Project > BankingDWH Properties > Debugging*, set **StartObjectID** to `Master.dtsx`. Otherwise Visual Studio may run a child package by itself.
 2. In `Project.params`, set `LoadType` (`Full` or `Incremental`) and `LoadThroughMonth` (for example `2013_01`).
 3. Press **Start**. Run a full load first.
+
+### Using the Kaggle data
+
+1. Download the dataset from Kaggle and unzip its five files into `data\kaggle\raw`.
+2. Split it into monthly files. The two month options are optional and keep only part of the data:
+
+   ```
+   python data_prep\split_data.py --raw data\kaggle\raw --out data\kaggle --from-month 2018_01 --to-month 2019_10
+   ```
+
+3. In `sql\02_load_bank_source.sql`, set the folder to `C:\Projects\banking-dwh\data\kaggle\source\` and run it.
+4. In `Project.params`, set `LandingFolder` to `C:\Projects\banking-dwh\data\kaggle\landing`. Run a full load through `2018_12`, then incremental loads for 2019.
+
+LocalDB allows 10 GB per database, which may be too small for all 13 million transactions. SQL Server Developer edition has no such limit.
 
 Python tests: `python -m unittest discover -s data_prep`
 
@@ -111,9 +137,10 @@ Python tests: `python -m unittest discover -s data_prep`
 | `data_prep` | Python scripts that create the sample and split the source into monthly files, with unit tests |
 | `sql` | Databases, control tables, Bronze, Silver and Gold tables and load procedures |
 | `ssis` | SSIS solution with six packages |
+| `powerbi` | Power BI project (three report pages), in text files |
 | `tests` | Setup check and pipeline test |
-| `docs` | Build plan |
+| `docs` | Build plan and the report's logo |
 
 ## About the data
 
-The project is designed for the [Financial Transactions Dataset](https://www.kaggle.com/datasets/computingvictor/transactions-fraud-datasets) on Kaggle, which is synthetic and has about 13 million transactions. Results so far use a small sample invented by `make_sample.py`, and `tests/02_test_pipeline.sql` uses invented exchange rates. The SSIS pipeline downloads real ones. No real customers or cards are used.
+The transactions, customers and cards come from the [Financial Transactions Dataset](https://www.kaggle.com/datasets/computingvictor/transactions-fraud-datasets) on Kaggle. It is synthetic and has about 13 million transactions; this warehouse holds the 2.55 million from 2018 and 2019. Exchange rates are real. The small sample used for the tests is invented by `make_sample.py`. "Marodine Finance" in the report is a made-up company. No real customers or cards are used, and the data files are not in this repository.

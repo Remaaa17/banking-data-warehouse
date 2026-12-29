@@ -58,7 +58,10 @@
 
 - [ ] README screenshots, architecture diagram, data dictionary
 - [ ] SQL Server Agent job for a scheduled run
-- [ ] Gold views for Power BI
+- [x] `sql/09`: views for Power BI
+- [x] Power BI project with three designed pages
+- [ ] Load the data into the report and check its numbers against Gold
+- [x] Kaggle data for 2018 and 2019: 2,554,758 transactions, all 22 months equal to the source file (29 December 2026)
 
 ## Cases to test
 
