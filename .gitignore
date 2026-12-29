@@ -14,3 +14,7 @@ obj/
 
 # Local installation helpers
 setup/
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

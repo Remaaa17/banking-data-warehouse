@@ -1,0 +1,40 @@
+table Currency
+	lineageTag: d2e0d9b7-8bfe-55b5-8f02-c1f6f533d836
+
+	column CurrencyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a68148d-675c-5ca3-b353-bee45c114b2b
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = User
+
+	column Currency
+		dataType: string
+		lineageTag: f242de83-0052-5a6f-907d-148eadd7aeb7
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = User
+
+	column CurrencyName
+		dataType: string
+		lineageTag: c3fd8559-005b-5bbc-a289-d209da22f6dd
+		summarizeBy: none
+		sourceColumn: CurrencyName
+
+		annotation SummarizationSetBy = User
+
+	partition Currency = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="Currency"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

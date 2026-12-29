@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BankingDWH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "53d4b30c-5b2c-5053-a719-3a24d754f684"
+  }
+}

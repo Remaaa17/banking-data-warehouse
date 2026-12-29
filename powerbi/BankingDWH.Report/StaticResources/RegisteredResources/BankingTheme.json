@@ -1,0 +1,39 @@
+{
+  "name": "BankingTheme",
+  "dataColors": [
+    "#94203b",
+    "#a8741a",
+    "#4a5568",
+    "#c98a94",
+    "#2f6f73",
+    "#d9b25f",
+    "#6b1226",
+    "#8f8678"
+  ],
+  "foreground": "#4a0e1c",
+  "foregroundNeutralSecondary": "#666666",
+  "background": "#ffffff",
+  "backgroundLight": "#faf6ee",
+  "backgroundNeutral": "#e7e7e7",
+  "tableAccent": "#d9b25f",
+  "good": "#0aac23",
+  "neutral": "#fbb315",
+  "bad": "#a8741a",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#666666"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#4a0e1c"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#4a0e1c"
+    }
+  }
+}

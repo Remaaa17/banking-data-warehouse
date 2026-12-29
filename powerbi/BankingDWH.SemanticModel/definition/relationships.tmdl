@@ -1,0 +1,28 @@
+relationship c860e63a-28ad-50a3-ba1d-e07c63d95030
+	fromColumn: Transactions.DateKey
+	toColumn: Calendar.DateKey
+
+relationship 714f4e17-ba99-5cb4-ad78-dff9c91354c4
+	fromColumn: Transactions.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship 3c0772bf-3189-5fdb-b3b7-60d1d020b0a8
+	fromColumn: Transactions.CardKey
+	toColumn: Card.CardKey
+
+relationship 77b652d2-96ee-546b-a987-1e036eab7140
+	fromColumn: Transactions.MerchantKey
+	toColumn: Merchant.MerchantKey
+
+relationship 12847872-a338-50b7-b7dc-6bd2d7355713
+	fromColumn: Transactions.MCCKey
+	toColumn: Category.MCCKey
+
+relationship 37dcccb1-dc65-5be2-82d7-4e9afb54cd21
+	fromColumn: ExchangeRate.DateKey
+	toColumn: Calendar.DateKey
+
+relationship 75eb4cee-0294-544f-9e1c-bbd601078dd2
+	fromColumn: ExchangeRate.CurrencyKey
+	toColumn: Currency.CurrencyKey
+

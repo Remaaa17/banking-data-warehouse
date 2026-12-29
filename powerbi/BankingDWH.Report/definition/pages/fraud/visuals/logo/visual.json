@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "logo",
+  "position": {
+    "x": 14,
+    "y": 2,
+    "z": 2000,
+    "height": 80,
+    "width": 80,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "Literal": {
+                  "Value": "'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSBzY2FsZSgxKSI+PHBhdGggZD0iTTIyIDI4IEwzOCA0MCBWNzYgSDIyWiIgZmlsbD0iI2MwNzkzZiIvPjxwYXRoIGQ9Ik00MiA0MyBMNTAgNDkgTDU4IDQzIFY2NCBMNTAgNzAgTDQyIDY0WiIgZmlsbD0iI2Q5ZDZjZiIvPjxwYXRoIGQ9Ik02MiA0MCBMNzggMjggVjc2IEg2MloiIGZpbGw9IiNkOWIyNWYiLz48L2c+PC9zdmc+'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

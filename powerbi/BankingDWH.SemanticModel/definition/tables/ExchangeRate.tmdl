@@ -1,0 +1,43 @@
+table ExchangeRate
+	lineageTag: 1deca567-1179-5070-a9a9-33d56118255e
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2ea6fd7e-8ebc-51a5-80b6-5e7fa0fe6a6f
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = User
+
+	column CurrencyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 46a14369-fc4e-54ca-965f-c0603aa31508
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = User
+
+	column RatePerUSD
+		dataType: decimal
+		isHidden
+		lineageTag: 817ef832-d095-55b9-804c-937cfc1bdbfb
+		summarizeBy: none
+		sourceColumn: RatePerUSD
+
+		annotation SummarizationSetBy = User
+
+	partition ExchangeRate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="ExchangeRate"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

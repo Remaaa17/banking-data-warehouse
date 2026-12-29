@@ -1,0 +1,88 @@
+table Calendar
+	lineageTag: 0bb1800f-5f1e-513d-bf54-eb84ab10c3af
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c58cc77-bc30-5a92-93e6-e79d9c763d1f
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 1d2863c1-18a9-5dc5-b9fc-6e78f967755b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ed0f98d4-1262-5b9c-8040-b90c8d41ff60
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: 9c92ac36-1b51-57fe-a318-bbe7952eaf95
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: fb274066-691b-56fa-b944-288894462c56
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: YearMonth
+
+		annotation SummarizationSetBy = User
+
+	column YearMonth
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 13a10896-faee-537b-bc7c-090ccb727d07
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: aabfdc2c-3430-5d09-8169-33ad891b1d11
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNumber
+
+		annotation SummarizationSetBy = User
+
+	column WeekdayNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dacc8a12-ec07-5167-9134-704132c79c3c
+		summarizeBy: none
+		sourceColumn: WeekdayNumber
+
+		annotation SummarizationSetBy = User
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="Calendar"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,78 @@
+table Customer
+	lineageTag: 4e787995-5b3e-529f-959d-fcd4ceb23b34
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 400c5f44-e12b-5191-b45b-f1f7bd7db8ab
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = User
+
+	column CustomerId
+		dataType: int64
+		formatString: 0
+		lineageTag: eab85b24-2620-5002-8a51-7e9e12b59a31
+		summarizeBy: none
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = User
+
+	column Gender
+		dataType: string
+		lineageTag: a003571b-bf97-5620-a502-f5b3242dc0f4
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = User
+
+	column YearlyIncome
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 8af37676-8276-541a-b4b2-a3b127b52e27
+		summarizeBy: none
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = User
+
+	column CreditScore
+		dataType: int64
+		formatString: 0
+		lineageTag: c3012395-9417-5047-ab01-98da596dbf20
+		summarizeBy: none
+		sourceColumn: CreditScore
+
+		annotation SummarizationSetBy = User
+
+	column CreditScoreBand
+		dataType: string
+		lineageTag: 6610b0ac-d263-54e1-879e-eb89ce069ae2
+		summarizeBy: none
+		sourceColumn: CreditScoreBand
+		sortByColumn: CreditScoreOrder
+
+		annotation SummarizationSetBy = User
+
+	column CreditScoreOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b6ffc9e-2f73-51aa-a0c6-17b58fabd908
+		summarizeBy: none
+		sourceColumn: CreditScoreOrder
+
+		annotation SummarizationSetBy = User
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="Customer"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

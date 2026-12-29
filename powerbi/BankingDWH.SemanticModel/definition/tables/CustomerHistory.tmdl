@@ -1,0 +1,72 @@
+table CustomerHistory
+	lineageTag: 63ca76a7-99c8-5f58-aa03-ff8625266656
+
+	/// Customers with more than one version
+	measure 'Changed customers' = DISTINCTCOUNT('CustomerHistory'[CustomerId])
+		formatString: #,0
+		lineageTag: ef705da2-757a-5025-a0f2-0bbdc07157c1
+
+	column CustomerId
+		dataType: int64
+		formatString: 0
+		lineageTag: 72f3b5a0-0e8f-51b3-99a1-9c5971c7d80c
+		summarizeBy: none
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = User
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: b188b1f6-9a80-548f-9947-7caf3592291f
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation SummarizationSetBy = User
+
+	column ValidTo
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f488d3ff-7dc1-5d20-826b-766747769ad1
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		annotation SummarizationSetBy = User
+
+	column IsCurrent
+		dataType: string
+		lineageTag: dc4fc51a-7856-5d12-9ddb-0432f6e3d128
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		annotation SummarizationSetBy = User
+
+	column YearlyIncome
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 3265f2b5-a5a6-5c84-bab1-938665d6bdf4
+		summarizeBy: none
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = User
+
+	column CreditScore
+		dataType: int64
+		formatString: 0
+		lineageTag: d8dab69c-1634-507b-9bed-18896313a203
+		summarizeBy: none
+		sourceColumn: CreditScore
+
+		annotation SummarizationSetBy = User
+
+	partition CustomerHistory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="CustomerHistory"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

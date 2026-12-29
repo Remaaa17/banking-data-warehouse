@@ -58,6 +58,18 @@ class SplitDataTest(unittest.TestCase):
         make_sample.write_csv(path, rows[0], rows[:0:-1])
         self.assertEqual(self.split()["transactions"], len(rows) - 1)
 
+    def test_month_filter_keeps_only_the_chosen_months(self):
+        everything = self.split()["transactions"]
+        self.out = self.out.with_name("filtered")
+        counts = self.split("--from-month", "2012_12", "--to-month", "2013_01")
+        files = sorted(f.stem[-7:] for f in self.out.glob("landing/*/*_20*"))
+        self.assertEqual(files, ["2012_12", "2012_12", "2013_01", "2013_01"])
+        self.assertEqual(counts["transactions"] + counts["skipped"], everything)
+
+    def test_wrong_month_format_is_reported(self):
+        with self.assertRaises(SystemExit):
+            self.split("--from-month", "2012-12")
+
     def test_second_run_needs_overwrite(self):
         first = self.split()
         with self.assertRaises(SystemExit):

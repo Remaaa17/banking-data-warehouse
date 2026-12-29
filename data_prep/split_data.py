@@ -2,6 +2,8 @@
 
     python data_prep/split_data.py --raw data/raw --out data
 
+Add --from-month 2018_01 (and --to-month) to keep only part of the full dataset.
+
 Reads from --raw:
     transactions_data.csv, train_fraud_labels.json, users_data.csv,
     cards_data.csv, mcc_codes.json
@@ -76,13 +78,14 @@ def read_labels(path: Path, chunk_size: int = 1 << 22) -> bytearray:
     return labels
 
 
-def split_transactions(raw: Path, landing: Path, labels: bytearray) -> dict:
+def split_transactions(raw: Path, landing: Path, labels: bytearray,
+                       from_month: str = "0001_01", to_month: str = "9999_12") -> dict:
     """Write one CSV and one label file per month. Returns row counts."""
     tx_dir, label_dir = landing / "transactions", landing / "fraud_labels"
     tx_dir.mkdir(parents=True, exist_ok=True)
     label_dir.mkdir(parents=True, exist_ok=True)
     months = {}  # "2010_01" -> [csv file, csv writer, label file, label count]
-    counts = {"transactions": 0, "labels": 0}
+    counts = {"transactions": 0, "labels": 0, "skipped": 0}
     header = HEADERS["transactions_data.csv"]
     try:
         with open(raw / "transactions_data.csv", newline="", encoding="utf-8-sig") as f:
@@ -92,6 +95,9 @@ def split_transactions(raw: Path, landing: Path, labels: bytearray) -> dict:
                 if len(row) != len(header) or not MONTH.match(row[1]):
                     raise SystemExit(f"Bad row near line {reader.line_num}: {row}")
                 month = row[1][:7].replace("-", "_")
+                if not from_month <= month <= to_month:
+                    counts["skipped"] += 1
+                    continue
                 target = months.get(month)
                 if target is None:
                     tx_file = open(tx_dir / f"transactions_{month}.csv", "w",
@@ -122,12 +128,22 @@ def split_transactions(raw: Path, landing: Path, labels: bytearray) -> dict:
     return counts
 
 
+def month_arg(text: str) -> str:
+    if not re.fullmatch(r"\d{4}_(0[1-9]|1[0-2])", text):
+        raise argparse.ArgumentTypeError(f"{text!r} is not a month like 2018_01")
+    return text
+
+
 def main(argv=None) -> dict:
     parser = argparse.ArgumentParser(description="Split the Kaggle files into monthly files.")
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("data"))
     parser.add_argument("--overwrite", action="store_true",
                         help="replace monthly files from an earlier run")
+    parser.add_argument("--from-month", type=month_arg, default="0001_01",
+                        help="first month to keep, for example 2018_01")
+    parser.add_argument("--to-month", type=month_arg, default="9999_12",
+                        help="last month to keep, for example 2019_12")
     args = parser.parse_args(argv)
 
     check_raw_files(args.raw)
@@ -144,7 +160,7 @@ def main(argv=None) -> dict:
     print("Reading fraud labels ...")
     labels = read_labels(args.raw / "train_fraud_labels.json")
     print("Splitting transactions (the full dataset takes a few minutes) ...")
-    counts = split_transactions(args.raw, landing, labels)
+    counts = split_transactions(args.raw, landing, labels, args.from_month, args.to_month)
 
     (landing / "reference").mkdir(parents=True, exist_ok=True)
     source.mkdir(parents=True, exist_ok=True)
@@ -153,7 +169,8 @@ def main(argv=None) -> dict:
     shutil.copyfile(args.raw / "cards_data.csv", source / "cards.csv")
 
     print(f"Done: {counts['transactions']:,} transactions and {counts['labels']:,} "
-          f"labels in {counts['months']} months.")
+          f"labels in {counts['months']} months. "
+          f"Skipped {counts['skipped']:,} transactions from other months.")
     return counts
 
 

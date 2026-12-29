@@ -1,0 +1,164 @@
+table Transactions
+	lineageTag: 534ec9c5-3a32-52c4-bc37-93d1a8f05504
+
+	/// Number of transactions
+	measure 'Transaction count' = COUNTROWS('Transactions')
+		formatString: #,0
+		lineageTag: cdfbb4c2-3ef6-5b51-8fb7-9bdef47f9213
+
+	/// Purchases minus refunds, in the selected currency at the rate of each day. US dollars when no currency is selected
+	measure 'Net spend' =
+			VAR SelectedCurrency = SELECTEDVALUE('Currency'[Currency], "USD")
+			RETURN
+				SUMX(
+					VALUES('Calendar'[DateKey]),
+					CALCULATE(SUM('Transactions'[AmountUSD]))
+						* CALCULATE(MAX('ExchangeRate'[RatePerUSD]), 'Currency'[Currency] = SelectedCurrency)
+				)
+		formatString: #,0
+		lineageTag: ab1f383a-a569-5d97-bb34-3874a144f736
+
+	/// Net spend per transaction
+	measure 'Average transaction' = DIVIDE([Net spend], [Transaction count])
+		formatString: #,0.00
+		lineageTag: b583363c-f9e0-5170-9cb4-da8081c299ed
+
+	/// Customers with at least one transaction
+	measure 'Active customers' = CALCULATE(DISTINCTCOUNT('Customer'[CustomerId]), 'Transactions')
+		formatString: #,0
+		lineageTag: 3c1c65df-18b2-525d-b497-16ce3e0f2dcb
+
+	/// Transactions labelled as fraud
+	measure 'Fraud transactions' = CALCULATE([Transaction count], 'Transactions'[FraudStatus] = "Fraud") + 0
+		formatString: #,0
+		lineageTag: 2e1c11ec-bca6-5703-95a0-cf91e0627998
+
+	/// Transactions that have a fraud label
+	measure 'Labelled transactions' = CALCULATE([Transaction count], 'Transactions'[FraudStatus] <> "Unlabelled")
+		formatString: #,0
+		lineageTag: a4132e7b-4e35-5772-bd5d-16884c8bdb84
+
+	/// Fraud as a share of labelled transactions
+	measure 'Fraud rate' = DIVIDE([Fraud transactions], [Labelled transactions])
+		formatString: 0.00%
+		lineageTag: 4e72bf2d-4f29-5f25-88b8-cf69283adcc9
+
+	/// Share of transactions that have a fraud label
+	measure 'Labelled share' = DIVIDE([Labelled transactions], [Transaction count])
+		formatString: 0.0%
+		lineageTag: 3bc38dde-f9b4-5388-8544-74e2a6faa12b
+
+	/// Transactions with an error, such as a wrong PIN
+	measure 'Failed transactions' = CALCULATE([Transaction count], 'Transactions'[ErrorText] <> "None")
+		formatString: #,0
+		lineageTag: a2dcff04-42b1-53bc-989d-42ad9c41ca5b
+
+	/// Share of transactions with an error
+	measure 'Error rate' = DIVIDE([Failed transactions], [Transaction count])
+		formatString: 0.00%
+		lineageTag: 8d0a26f9-ca53-5e85-9823-1acae4e6961f
+
+	column TransactionId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 281e2296-ec14-5590-94a9-0c3418b81c55
+		summarizeBy: none
+		sourceColumn: TransactionId
+
+		annotation SummarizationSetBy = User
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e11a4fd-5b69-51a7-9dfd-0eba94a81279
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = User
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8828390-ce97-5433-ae8c-050672e1f0b8
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = User
+
+	column CardKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9eea4b80-300e-5546-abca-c5691d919304
+		summarizeBy: none
+		sourceColumn: CardKey
+
+		annotation SummarizationSetBy = User
+
+	column MerchantKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ada2e829-3905-53c8-9625-00e43fb42d97
+		summarizeBy: none
+		sourceColumn: MerchantKey
+
+		annotation SummarizationSetBy = User
+
+	column MCCKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f68253d6-23c4-5b76-a4c9-8ad6344f6ced
+		summarizeBy: none
+		sourceColumn: MCCKey
+
+		annotation SummarizationSetBy = User
+
+	column EntryMethod
+		dataType: string
+		lineageTag: 90d2e78e-dd2e-5d49-a7e6-8c1580ef0ce8
+		summarizeBy: none
+		sourceColumn: EntryMethod
+
+		annotation SummarizationSetBy = User
+
+	column AmountUSD
+		dataType: decimal
+		isHidden
+		lineageTag: 48696d89-4dcb-5641-9f68-557d69d36b62
+		summarizeBy: none
+		sourceColumn: AmountUSD
+
+		annotation SummarizationSetBy = User
+
+	column ErrorText
+		dataType: string
+		lineageTag: 4eec49cf-1ccd-5da0-a117-438634d111f5
+		summarizeBy: none
+		sourceColumn: ErrorText
+
+		annotation SummarizationSetBy = User
+
+	column FraudStatus
+		dataType: string
+		lineageTag: 2878ae45-8b2d-527e-b09f-478d8ca23cb6
+		summarizeBy: none
+		sourceColumn: FraudStatus
+
+		annotation SummarizationSetBy = User
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="Transactions"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,49 @@
+table Merchant
+	lineageTag: 92ab52c5-5a1c-5261-9c7e-ba160ce6f6dc
+
+	column MerchantKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a72a39f5-1661-5563-88c6-9de4e7d6d97a
+		summarizeBy: none
+		sourceColumn: MerchantKey
+
+		annotation SummarizationSetBy = User
+
+	column MerchantId
+		dataType: int64
+		formatString: 0
+		lineageTag: c3cb21a0-c0ec-5048-830c-3d5ee149ab9f
+		summarizeBy: none
+		sourceColumn: MerchantId
+
+		annotation SummarizationSetBy = User
+
+	column City
+		dataType: string
+		lineageTag: 62c41a3f-02bb-57dd-ac87-e2c1d03f22bd
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column State
+		dataType: string
+		lineageTag: 4bad9558-1a17-5acd-bdf4-e6d0b01e5505
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	partition Merchant = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="Merchant"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+
