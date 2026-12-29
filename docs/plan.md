@@ -28,16 +28,16 @@
 ## Phase 2: Bronze in SSIS
 
 - [x] `sql/05`: procedures `etl.StartBatch`, `etl.FinishBatch`, `etl.ResetForFullLoad` and file control
-- [ ] Project parameters: `LoadType`, `LoadThroughMonth`, server name, landing folder
-- [ ] `Bronze_Files.dtsx`: loop over files that are not in `etl.FileLog`. For each file, delete its old rows, load it, then log it
-- [ ] `Bronze_BankSource.dtsx`: customers and cards where `modified_date` is later than the watermark
-- [ ] `Bronze_ExchangeRates.dtsx`: Script Task calls the Frankfurter API and saves the JSON; SQL loads it
-- [ ] **Check:** Bronze row counts equal file row counts; loading the same month again adds 0 rows
+- [x] Project parameters: `LoadType`, `LoadThroughMonth`, server name, landing folder
+- [x] `Bronze_Files.dtsx`: loop over files that are not in `etl.FileLog`. For each file, delete its old rows, load it, then log it
+- [x] `Bronze_BankSource.dtsx`: customers and cards where `modified_date` is later than the watermark
+- [x] `Bronze_ExchangeRates.dtsx`: an Execute Process Task downloads the JSON from the Frankfurter API with curl; SQL loads it
+- [x] **Check:** Bronze row counts equal file row counts; loading the same month again adds 0 rows
 
 ## Phase 3: Silver
 
 - [x] `sql/06`: procedures for transactions, labels, customers, cards, merchant codes and exchange rates
-- [ ] `Silver.dtsx` runs them for the current batch
+- [x] `Silver.dtsx` runs them for the current batch
 - [ ] **Check:** Bronze rows = Silver rows + rejected rows + duplicates; a broken test file lands in `etl.RejectedRows`
 
 ## Phase 4: Gold
@@ -50,9 +50,9 @@
 
 ## Phase 5: Full pipeline
 
-- [ ] `Master.dtsx` runs all packages from the `LoadType` parameter
-- [ ] Error handling writes to `etl.BatchLog`; watermarks move only after success
-- [ ] **Check:** full load, then two incremental months, then the last month again with 0 new rows
+- [x] `Master.dtsx` runs all packages from the `LoadType` parameter
+- [ ] Test a failed SSIS run: error handling writes to `etl.BatchLog`; watermarks move only after success
+- [x] **Check:** full load, then two incremental months, then the last month again with 0 new rows
 
 ## Phase 6: Portfolio finish
 
