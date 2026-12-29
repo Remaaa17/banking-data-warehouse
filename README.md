@@ -60,7 +60,7 @@ flowchart LR
 
 **1. Prepare the files.** `split_data.py` splits the Kaggle files into one CSV and one JSON file per month, the way a bank system would deliver them.
 
-**2. Run the SSIS pipeline.** The `Master` package loads the three layers in order and records whether the run succeeded or failed.:
+**2. Run the SSIS pipeline.** The `Master` package loads the three layers in order and records whether the run succeeded or failed:
 
 ![The Master package explained](docs/pipeline/ssis_master_explained.png)
 
