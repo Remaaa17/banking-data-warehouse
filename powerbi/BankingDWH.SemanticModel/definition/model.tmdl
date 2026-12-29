@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["ServerName", "Calendar", "Currency", "Category", "Merchant", "Customer", "Card", "ExchangeRate", "Transactions", "CustomerHistory", "Loads"]
+annotation PBI_QueryOrder = ["ServerName", "Calendar", "Currency", "Category", "Merchant", "Customer", "Card", "ExchangeRate", "Transactions", "CustomerHistory", "CustomerProfile", "Loads"]
 
 ref table _Measures
 ref table Calendar
@@ -21,6 +21,7 @@ ref table Card
 ref table ExchangeRate
 ref table Transactions
 ref table CustomerHistory
+ref table CustomerProfile
 ref table Loads
 
 ref cultureInfo en-US

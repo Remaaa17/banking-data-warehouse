@@ -1,0 +1,162 @@
+table CustomerProfile
+	lineageTag: 9d9bd011-2d54-5d6b-98be-d078e0b92dfa
+
+	column CustomerId
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e4cd97d-bed8-5092-819e-6838417a1a43
+		summarizeBy: none
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = User
+
+	column Gender
+		dataType: string
+		lineageTag: 990faf82-e99b-5c8b-99bb-9782bcf9d9c6
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = User
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 0439c9f1-c249-5ea9-9503-506100a3d967
+		summarizeBy: none
+		sourceColumn: AgeGroup
+		sortByColumn: AgeOrder
+
+		annotation SummarizationSetBy = User
+
+	column AgeOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 58c87bd0-2020-599d-832a-eb71cb0cc3bf
+		summarizeBy: none
+		sourceColumn: AgeOrder
+
+		annotation SummarizationSetBy = User
+
+	column YearlyIncome
+		dataType: decimal
+		isHidden
+		lineageTag: 220f1fed-00e7-575d-ab1f-cf901dc6af59
+		summarizeBy: none
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = User
+
+	column TotalDebt
+		dataType: decimal
+		isHidden
+		lineageTag: 2b647686-94f4-5971-b886-417c8700181d
+		summarizeBy: none
+		sourceColumn: TotalDebt
+
+		annotation SummarizationSetBy = User
+
+	column CreditScore
+		dataType: int64
+		formatString: 0
+		lineageTag: ebe6f38e-bc0f-5634-bfdf-04079f12fa77
+		summarizeBy: none
+		sourceColumn: CreditScore
+
+		annotation SummarizationSetBy = User
+
+	column Transactions
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b28d682e-3b51-5570-971f-0eef0c33114d
+		summarizeBy: none
+		sourceColumn: Transactions
+
+		annotation SummarizationSetBy = User
+
+	column NetSpendUSD
+		dataType: decimal
+		isHidden
+		lineageTag: b636013b-5aba-5d3a-9912-90d569ec4521
+		summarizeBy: none
+		sourceColumn: NetSpendUSD
+
+		annotation SummarizationSetBy = User
+
+	column CardsHeld
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: edb2519b-0ca8-51bc-becf-415ba6d7e7fb
+		summarizeBy: none
+		sourceColumn: CardsHeld
+
+		annotation SummarizationSetBy = User
+
+	column CardsUsed
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef935b74-c83a-56b3-88b7-712a271db174
+		summarizeBy: none
+		sourceColumn: CardsUsed
+
+		annotation SummarizationSetBy = User
+
+	column Segment
+		dataType: string
+		lineageTag: 54ff2c07-fb5d-5f69-af1d-51c8f4185f2f
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = User
+
+	column SpendGroup
+		dataType: string
+		lineageTag: 4208498f-6ede-518a-9371-9a9210d9785b
+		summarizeBy: none
+		sourceColumn: SpendGroup
+		sortByColumn: SpendGroupOrder
+
+		annotation SummarizationSetBy = User
+
+	column SpendGroupOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ea2f45d-090a-579c-8784-d96d7fe69b2f
+		summarizeBy: none
+		sourceColumn: SpendGroupOrder
+
+		annotation SummarizationSetBy = User
+
+	column RiskGroup
+		dataType: string
+		lineageTag: 39352834-eb25-5fd3-980e-37c889c02d20
+		summarizeBy: none
+		sourceColumn: RiskGroup
+		sortByColumn: RiskOrder
+
+		annotation SummarizationSetBy = User
+
+	column RiskOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d877bc5e-2fee-5f5f-b115-927276826f8b
+		summarizeBy: none
+		sourceColumn: RiskOrder
+
+		annotation SummarizationSetBy = User
+
+	partition CustomerProfile = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, "BankDW"),
+				    Data = Source{[Schema="report",Item="CustomerProfile"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

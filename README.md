@@ -2,7 +2,7 @@
 
 A SQL Server data warehouse for card transactions, customers and exchange rates. Data from CSV files, JSON files and a separate SQL Server database passes through **Bronze, Silver and Gold** layers into a star schema for Power BI, with both a **full** and an **incremental** load.
 
-> The warehouse holds **2,554,758 transactions** (January 2018 to October 2019) from the Kaggle dataset, loaded by SSIS with one full and two incremental loads. A three-page Power BI report shows the results. See the [build plan](docs/plan.md).
+> The warehouse holds **2,554,758 transactions** (January 2018 to October 2019) from the Kaggle dataset, loaded by SSIS with one full and two incremental loads. A five-page Power BI report shows the results. See the [build plan](docs/plan.md).
 
 ## Dashboard
 
@@ -12,7 +12,28 @@ A SQL Server data warehouse for card transactions, customers and exchange rates.
 |---|---|
 | ![Fraud and errors](docs/dashboard/fraud.jpg) | ![Warehouse loads](docs/dashboard/loads.jpg) |
 
-The report reads views in the `report` schema. All 15 measures are in one `_Measures` table with folders. Amounts can be shown in another currency, converted at the rate of each day.
+![Risk and currency](docs/dashboard/risk.jpg)
+
+| Page | What it answers |
+|---|---|
+| Card spending | How much is spent, where, and how |
+| Customers | Customer segments, the share of the highest spenders, spend by age, unused cards |
+| Risk and currency | Debt against income, high-risk customers, and the effect of the EGP exchange rate |
+| Fraud and errors | Fraud by month, category and entry method, and why transactions fail |
+| Warehouse loads | Every pipeline run and the months it added |
+
+### Findings
+
+The data is synthetic, so these describe the dataset and not real bank customers.
+
+- Spending is flat: January to October was $49.69M in 2018 and $49.48M in 2019 (-0.4%).
+- The top 20% of active customers make 39% of the spending.
+- 129 of 2,000 customers are high risk, and they make 4.7% of the spending. High risk is a simple rule made for this report: debt of at least twice the yearly income, and a credit score below 670.
+- The US dollar fell from 17.69 to 16.23 EGP between January 2018 and October 2019. This lowered the EGP value of the spending by about 29 million.
+- 61% of failed transactions have only one reason: insufficient balance.
+- 781 customers never appear in the 10 years of Kaggle transactions, so "no transactions" is a gap in the dataset, not customer behaviour.
+
+The report reads views in the `report` schema. All 33 measures are in one `_Measures` table with folders. Amounts can be shown in another currency, converted at the rate of each day.
 
 ## Architecture
 
@@ -149,7 +170,7 @@ Python tests: `python -m unittest discover -s data_prep`
 | `data_prep` | Python scripts that create the sample and split the source into monthly files, with unit tests |
 | `sql` | Databases, control tables, Bronze, Silver and Gold tables and load procedures |
 | `ssis` | SSIS solution with six packages |
-| `powerbi` | Power BI project (three report pages), in text files |
+| `powerbi` | Power BI project (five report pages), in text files |
 | `tests` | Setup check and pipeline test |
 | `docs` | Build plan, dashboard pictures and the report's logo |
 

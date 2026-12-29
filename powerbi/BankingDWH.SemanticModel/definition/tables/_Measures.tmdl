@@ -92,6 +92,120 @@ table _Measures
 		displayFolder: Warehouse loads
 		lineageTag: 54995ee6-c49a-55aa-8d3c-8ef0ca971d61
 
+	/// All customers, with or without transactions
+	measure Customers = COUNTROWS('CustomerProfile')
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: e0788181-7385-5171-83df-496a9fb1fb21
+
+	/// Customers with at least one transaction in the loaded period
+	measure 'Customers with activity' = CALCULATE([Customers], KEEPFILTERS('CustomerProfile'[Transactions] > 0))
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 45461fa6-4ac6-5c5b-a143-65a4676d33cc
+
+	/// Customers with no transaction in the data. Most of them never appear in the Kaggle file
+	measure 'Share without transactions' = DIVIDE([Customers] - [Customers with activity], [Customers])
+		formatString: 0%
+		displayFolder: Customers
+		lineageTag: 1f306566-d513-5791-af34-7c88e5f75848
+
+	/// Average net spend in US dollars over the loaded period
+	measure 'Spend per active customer' = DIVIDE(SUM('CustomerProfile'[NetSpendUSD]), [Customers with activity])
+		formatString: $#,0
+		displayFolder: Customers
+		lineageTag: c43e0c05-a89f-5241-979e-cd375be74492
+
+	/// Average number of transactions of active customers over the loaded period
+	measure 'Transactions per customer' = DIVIDE(SUM('CustomerProfile'[Transactions]), [Customers with activity])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 01ad2b1c-8091-5395-b940-a0fbec0f149d
+
+	/// Share of all net spend in US dollars
+	measure 'Share of spend' = IF([Customers with activity] > 0, DIVIDE(SUM('CustomerProfile'[NetSpendUSD]), CALCULATE(SUM('CustomerProfile'[NetSpendUSD]), ALLSELECTED('CustomerProfile'))))
+		formatString: 0%
+		displayFolder: Customers
+		lineageTag: e833fa63-da06-576a-baa8-0448fd917d78
+
+	/// Share of spend from the 20% of active customers who spend the most
+	measure 'Top 20% share of spend' = DIVIDE(CALCULATE(SUM('CustomerProfile'[NetSpendUSD]), KEEPFILTERS('CustomerProfile'[SpendGroup] = "Top 20%")), SUM('CustomerProfile'[NetSpendUSD]))
+		formatString: 0%
+		displayFolder: Customers
+		lineageTag: 6de59cf2-8a33-59af-9406-07def27d0fcb
+
+	/// Cards with no transaction in the data
+	measure 'Unused cards' = SUM('CustomerProfile'[CardsHeld]) - SUM('CustomerProfile'[CardsUsed])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: facf735e-c2c8-5261-8d5b-c3dc49c19734
+
+	/// Debt of at least twice the yearly income and a credit score below 670. A simple rule for this report
+	measure 'High-risk customers' = CALCULATE([Customers], KEEPFILTERS('CustomerProfile'[RiskGroup] = "High")) + 0
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: e7f93b02-6568-5fae-803b-67f104af8c30
+
+	/// High-risk customers as a share of all customers
+	measure 'High-risk share' = DIVIDE([High-risk customers], [Customers])
+		formatString: 0.0%
+		displayFolder: Risk
+		lineageTag: 4493d286-c0a7-54f6-a485-bd03366009f5
+
+	/// Share of spend from high-risk customers
+	measure 'High-risk share of spend' = DIVIDE(CALCULATE(SUM('CustomerProfile'[NetSpendUSD]), KEEPFILTERS('CustomerProfile'[RiskGroup] = "High")), SUM('CustomerProfile'[NetSpendUSD]))
+		formatString: 0.0%
+		displayFolder: Risk
+		lineageTag: 365f72be-c7ff-5406-a43f-e25f5b2b620a
+
+	/// Yearly income
+	measure 'Customer income' = SUM('CustomerProfile'[YearlyIncome])
+		formatString: $#,0
+		displayFolder: Risk
+		lineageTag: e0f92b4f-a8d1-579c-a967-bba8c631ce59
+
+	/// Total debt
+	measure 'Customer debt' = SUM('CustomerProfile'[TotalDebt])
+		formatString: $#,0
+		displayFolder: Risk
+		lineageTag: 8f052666-0101-5290-8757-1f8d57320290
+
+	/// Average exchange rate of the period
+	measure 'EGP per USD' = CALCULATE(AVERAGE('ExchangeRate'[RatePerUSD]), 'Currency'[Currency] = "EGP")
+		formatString: 0.00
+		displayFolder: Exchange rate
+		lineageTag: 1143141c-1c1e-5eab-8c5b-edd5d5ec3c3e
+
+	/// Average rate in the first month of the data
+	measure 'First month EGP rate' =
+			VAR FirstMonth = CALCULATE(MIN('Calendar'[YearMonth]), ALL('Calendar'))
+			RETURN
+				CALCULATE([EGP per USD], ALL('Calendar'), 'Calendar'[YearMonth] = FirstMonth)
+		formatString: 0.00
+		displayFolder: Exchange rate
+		lineageTag: dcc77763-e94b-51cd-b67b-2e5f893959e4
+
+	/// Average rate in the last month of the data
+	measure 'Last month EGP rate' =
+			VAR LastMonth = CALCULATE(MAX('Calendar'[YearMonth]), ALL('Calendar'))
+			RETURN
+				CALCULATE([EGP per USD], ALL('Calendar'), 'Calendar'[YearMonth] = LastMonth)
+		formatString: 0.00
+		displayFolder: Exchange rate
+		lineageTag: 6d425a6d-5ed8-54c5-989b-80d175bc6680
+
+	/// Change in EGP per USD from the first month to the last. Negative means a stronger pound
+	measure 'EGP rate change' = DIVIDE([Last month EGP rate], [First month EGP rate]) - 1
+		formatString: 0.0%
+		displayFolder: Exchange rate
+		lineageTag: ad51fe4c-fce5-56c3-a57a-94ccb1d4157c
+
+	/// Spending in EGP compared with keeping the first month rate
+	measure 'Rate effect in EGP' = CALCULATE([Net spend], 'Currency'[Currency] = "EGP") - SUM('Transactions'[AmountUSD]) * [First month EGP rate]
+		formatString: #,0
+		displayFolder: Exchange rate
+		lineageTag: 317dd6c2-6637-598c-9143-493979a0202a
+
 	/// Customers with more than one version
 	measure 'Changed customers' = DISTINCTCOUNT('CustomerHistory'[CustomerId])
 		formatString: #,0

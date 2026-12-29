@@ -18,6 +18,10 @@ relationship 12847872-a338-50b7-b7dc-6bd2d7355713
 	fromColumn: Transactions.MCCKey
 	toColumn: Category.MCCKey
 
+relationship 6be24856-0a4f-575f-9476-16900b3379cb
+	fromColumn: Customer.CustomerId
+	toColumn: CustomerProfile.CustomerId
+
 relationship 37dcccb1-dc65-5be2-82d7-4e9afb54cd21
 	fromColumn: ExchangeRate.DateKey
 	toColumn: Calendar.DateKey
