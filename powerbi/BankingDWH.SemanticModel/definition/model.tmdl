@@ -11,6 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["ServerName", "Calendar", "Currency", "Category", "Merchant", "Customer", "Card", "ExchangeRate", "Transactions", "CustomerHistory", "Loads"]
 
+ref table _Measures
 ref table Calendar
 ref table Currency
 ref table Category

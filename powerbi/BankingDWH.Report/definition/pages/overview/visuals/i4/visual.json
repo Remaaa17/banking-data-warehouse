@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "i4",
+  "position": {
+    "x": 962.4,
+    "y": 104,
+    "z": 17000,
+    "height": 34,
+    "width": 34,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "Literal": {
+                  "Value": "'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyMyIgZmlsbD0iI2Y3ZWFkYiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwLjgwMCAxMC44MDApIHNjYWxlKDEuMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0MjAzYiIgc3Ryb2tlLXdpZHRoPSIxLjkwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI5IiBjeT0iOCIgcj0iMy40Ii8+PHBhdGggZD0iTTIuOCAyMGMwLTQgMi42LTYuMiA2LjItNi4yczYuMiAyLjIgNi4yIDYuMiIvPjxwYXRoIGQ9Ik0xNS41IDQuOWEzLjQgMy40IDAgMCAxIDAgNi4yTTE3LjYgMTQuM2MyLjMuNyAzLjYgMi42IDMuNiA1LjciLz48L2c+PC9zdmc+'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

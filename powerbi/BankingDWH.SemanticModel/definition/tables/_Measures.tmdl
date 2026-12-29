@@ -1,0 +1,112 @@
+table _Measures
+	lineageTag: cd015e0a-2084-5949-a86e-890c0d97d6e3
+
+	/// Number of transactions
+	measure 'Transaction count' = COUNTROWS('Transactions')
+		formatString: #,0
+		displayFolder: Spending
+		lineageTag: 5e37886a-e006-5213-9175-a66631f3c243
+
+	/// Purchases minus refunds, in the selected currency at the rate of each day. US dollars when no currency is selected
+	measure 'Net spend' =
+			VAR SelectedCurrency = SELECTEDVALUE('Currency'[Currency], "USD")
+			RETURN
+				SUMX(
+					VALUES('Calendar'[DateKey]),
+					CALCULATE(SUM('Transactions'[AmountUSD]))
+						* CALCULATE(MAX('ExchangeRate'[RatePerUSD]), 'Currency'[Currency] = SelectedCurrency)
+				)
+		formatString: #,0
+		displayFolder: Spending
+		lineageTag: c7608b54-3136-5634-a380-44bd23099317
+
+	/// Net spend per transaction
+	measure 'Average transaction' = DIVIDE([Net spend], [Transaction count])
+		formatString: #,0.00
+		displayFolder: Spending
+		lineageTag: cb5257fe-a9f9-5bc3-ab14-e7e419ba9436
+
+	/// Customers with at least one transaction
+	measure 'Active customers' = CALCULATE(DISTINCTCOUNT('Customer'[CustomerId]), 'Transactions')
+		formatString: #,0
+		displayFolder: Spending
+		lineageTag: 02e8fb62-b523-5ad8-a671-6343859b6373
+
+	/// Transactions labelled as fraud
+	measure 'Fraud transactions' = CALCULATE([Transaction count], KEEPFILTERS('Transactions'[FraudStatus] = "Fraud")) + 0
+		formatString: #,0
+		displayFolder: Fraud
+		lineageTag: 3e6195ae-bda7-51e4-85f1-f2336c8a9829
+
+	/// Transactions that have a fraud label
+	measure 'Labelled transactions' = CALCULATE([Transaction count], KEEPFILTERS('Transactions'[FraudStatus] <> "Unlabelled"))
+		formatString: #,0
+		displayFolder: Fraud
+		lineageTag: baac85f3-748e-5f58-8fb9-952735805552
+
+	/// Fraud as a share of labelled transactions
+	measure 'Fraud rate' = DIVIDE([Fraud transactions], [Labelled transactions])
+		formatString: 0.00%
+		displayFolder: Fraud
+		lineageTag: 5ffeeea8-2655-546c-9691-54c406ce430a
+
+	/// Share of transactions that have a fraud label
+	measure 'Labelled share' = DIVIDE([Labelled transactions], [Transaction count])
+		formatString: 0.0%
+		displayFolder: Fraud
+		lineageTag: 13cc41f2-9041-5608-9109-4809368ef3a5
+
+	/// Transactions with an error, such as a wrong PIN
+	measure 'Failed transactions' = CALCULATE([Transaction count], KEEPFILTERS('Transactions'[ErrorText] <> "None"))
+		formatString: #,0
+		displayFolder: Errors
+		lineageTag: dbec5020-de90-5d2d-919f-4cda70c791d0
+
+	/// Share of transactions with an error
+	measure 'Error rate' = DIVIDE([Failed transactions], [Transaction count])
+		formatString: 0.00%
+		displayFolder: Errors
+		lineageTag: 43dbfbc3-81c4-5962-8065-1418efc1ac38
+
+	/// Pipeline runs since the last full load
+	measure 'Loads run' = COUNTROWS('Loads')
+		formatString: #,0
+		displayFolder: Warehouse loads
+		lineageTag: 6a140e7e-b972-5adb-9cb0-ebc48b55768f
+
+	/// Transactions added by the run
+	measure 'New transactions' = SUM('Loads'[NewTransactions])
+		formatString: #,0
+		displayFolder: Warehouse loads
+		lineageTag: 0f39a868-dce6-5fec-9351-fea91581a603
+
+	/// Rows that failed a check
+	measure 'Rejected rows' = SUM('Loads'[RejectedRows])
+		formatString: #,0
+		displayFolder: Warehouse loads
+		lineageTag: 12c65665-360f-5dca-9595-1e566eb96420
+
+	/// Seconds from start to finish
+	measure 'Run time (s)' = SUM('Loads'[DurationSeconds])
+		formatString: #,0
+		displayFolder: Warehouse loads
+		lineageTag: 54995ee6-c49a-55aa-8d3c-8ef0ca971d61
+
+	/// Customers with more than one version
+	measure 'Changed customers' = DISTINCTCOUNT('CustomerHistory'[CustomerId])
+		formatString: #,0
+		displayFolder: Customer history
+		lineageTag: c93cad55-4411-580e-8b00-fca8ac206efa
+
+	column Value
+		isHidden
+		lineageTag: 10599546-cce8-51e7-870d-3a4698f11331
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Value", BLANK())
+

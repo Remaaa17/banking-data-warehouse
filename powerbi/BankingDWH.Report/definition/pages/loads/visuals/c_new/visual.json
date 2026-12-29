@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 204,
-    "z": 5000,
+    "z": 12000,
     "height": 246,
     "width": 500,
-    "tabOrder": 5000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Loads"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "New transactions"
                 }
               },
-              "queryRef": "Loads.New transactions",
+              "queryRef": "_Measures.New transactions",
               "nativeQueryRef": "New transactions"
             }
           ]
@@ -78,7 +78,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94203b'"
+                      "Value": "'#c08a2e'"
                     }
                   }
                 }
@@ -208,7 +208,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
                 }
               }
             }

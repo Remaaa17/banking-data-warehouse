@@ -1,26 +1,6 @@
 table Loads
 	lineageTag: 1604a6cd-92cd-5ece-9e09-485ab74e5624
 
-	/// Pipeline runs since the last full load
-	measure 'Loads run' = COUNTROWS('Loads')
-		formatString: #,0
-		lineageTag: fedab3fa-735e-5e7f-b549-ae7e83c01499
-
-	/// Transactions added by the run
-	measure 'New transactions' = SUM('Loads'[NewTransactions])
-		formatString: #,0
-		lineageTag: bf35a404-5f1e-5ce8-909b-4d771ec49111
-
-	/// Rows that failed a check
-	measure 'Rejected rows' = SUM('Loads'[RejectedRows])
-		formatString: #,0
-		lineageTag: ba3ce98e-3686-5cce-81c6-fef83aceef20
-
-	/// Seconds from start to finish
-	measure 'Run time (s)' = SUM('Loads'[DurationSeconds])
-		formatString: #,0
-		lineageTag: d766df0b-b90a-561d-bf80-88f67f2fc20b
-
 	column BatchId
 		dataType: int64
 		formatString: 0

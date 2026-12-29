@@ -2,7 +2,17 @@
 
 A SQL Server data warehouse for card transactions, customers and exchange rates. Data from CSV files, JSON files and a separate SQL Server database passes through **Bronze, Silver and Gold** layers into a star schema for Power BI, with both a **full** and an **incremental** load.
 
-> **Project status: in progress.** The warehouse holds **2,554,758 transactions** (January 2018 to October 2019) from the Kaggle dataset, loaded by SSIS with one full and two incremental loads. The Power BI report is designed and is next to be connected to this data. See the [build plan](docs/plan.md).
+> The warehouse holds **2,554,758 transactions** (January 2018 to October 2019) from the Kaggle dataset, loaded by SSIS with one full and two incremental loads. A three-page Power BI report shows the results. See the [build plan](docs/plan.md).
+
+## Dashboard
+
+![Card spending](docs/dashboard/overview.jpg)
+
+| Fraud and errors | Warehouse loads |
+|---|---|
+| ![Fraud and errors](docs/dashboard/fraud.jpg) | ![Warehouse loads](docs/dashboard/loads.jpg) |
+
+The report reads views in the `report` schema. All 15 measures are in one `_Measures` table with folders. Amounts can be shown in another currency, converted at the rate of each day.
 
 ## Architecture
 
@@ -16,7 +26,7 @@ flowchart LR
     B[Bronze<br/>data as received] --> S[Silver<br/>clean and typed]
     S --> G[Gold<br/>star schema]
     S -. bad rows .-> R[Rejected rows<br/>with a reason]
-    G -.-> P[Power BI<br/>in progress]
+    G --> P[Power BI<br/>report]
 ```
 
 | Layer | What happens |
@@ -128,6 +138,8 @@ To run the SSIS pipeline, install the **SSIS Projects 2022+** extension and open
 
 LocalDB allows 10 GB per database, which may be too small for all 13 million transactions. SQL Server Developer edition has no such limit.
 
+To open the report, use Power BI Desktop with `powerbi\BankingDWH.pbip` and press **Refresh**.
+
 Python tests: `python -m unittest discover -s data_prep`
 
 ## Project structure
@@ -139,7 +151,7 @@ Python tests: `python -m unittest discover -s data_prep`
 | `ssis` | SSIS solution with six packages |
 | `powerbi` | Power BI project (three report pages), in text files |
 | `tests` | Setup check and pipeline test |
-| `docs` | Build plan and the report's logo |
+| `docs` | Build plan, dashboard pictures and the report's logo |
 
 ## About the data
 

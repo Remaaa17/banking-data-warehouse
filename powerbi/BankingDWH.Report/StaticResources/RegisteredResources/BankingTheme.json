@@ -2,13 +2,13 @@
   "name": "BankingTheme",
   "dataColors": [
     "#94203b",
-    "#a8741a",
-    "#4a5568",
-    "#c98a94",
-    "#2f6f73",
-    "#d9b25f",
+    "#c08a2e",
+    "#7a6f63",
     "#6b1226",
-    "#8f8678"
+    "#d9b25f",
+    "#c98a94",
+    "#a8741a",
+    "#4a0e1c"
   ],
   "foreground": "#4a0e1c",
   "foregroundNeutralSecondary": "#666666",

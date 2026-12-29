@@ -4,10 +4,10 @@
   "position": {
     "x": 648,
     "y": 462,
-    "z": 10000,
+    "z": 21000,
     "height": 246,
     "width": 608,
-    "tabOrder": 10000
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Transactions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Failed transactions"
                 }
               },
-              "queryRef": "Transactions.Failed transactions",
+              "queryRef": "_Measures.Failed transactions",
               "nativeQueryRef": "Failed transactions"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Transactions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Failed transactions"
@@ -78,7 +78,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94203b'"
+                      "Value": "'#6b1226'"
                     }
                   }
                 }
@@ -105,6 +105,13 @@
                       "Value": "'#4a0e1c'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -208,7 +215,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
                 }
               }
             }

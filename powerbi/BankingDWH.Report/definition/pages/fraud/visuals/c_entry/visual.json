@@ -4,13 +4,13 @@
   "position": {
     "x": 24,
     "y": 462,
-    "z": 9000,
+    "z": 20000,
     "height": 246,
     "width": 608,
-    "tabOrder": 9000
+    "tabOrder": 20000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Transactions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Fraud rate"
                 }
               },
-              "queryRef": "Transactions.Fraud rate",
+              "queryRef": "_Measures.Fraud rate",
               "nativeQueryRef": "Fraud rate"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Transactions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Fraud rate"
@@ -78,7 +78,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#a8741a'"
+                      "Value": "'#c08a2e'"
                     }
                   }
                 }
@@ -208,7 +208,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
                 }
               }
             }

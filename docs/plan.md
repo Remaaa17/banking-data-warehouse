@@ -56,11 +56,12 @@
 
 ## Phase 6: Portfolio finish
 
-- [ ] README screenshots, architecture diagram, data dictionary
+- [x] README screenshots and architecture diagram
+- [ ] Data dictionary
 - [ ] SQL Server Agent job for a scheduled run
 - [x] `sql/09`: views for Power BI
 - [x] Power BI project with three designed pages
-- [ ] Load the data into the report and check its numbers against Gold
+- [x] Load the data into the report and check its numbers against Gold (29 December 2026)
 - [x] Kaggle data for 2018 and 2019: 2,554,758 transactions, all 22 months equal to the source file (29 December 2026)
 
 ## Cases to test

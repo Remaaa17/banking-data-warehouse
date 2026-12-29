@@ -4,10 +4,10 @@
   "position": {
     "x": 648,
     "y": 204,
-    "z": 9000,
+    "z": 21000,
     "height": 246,
     "width": 608,
-    "tabOrder": 9000
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Transactions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Net spend"
                 }
               },
-              "queryRef": "Transactions.Net spend",
+              "queryRef": "_Measures.Net spend",
               "nativeQueryRef": "Net spend"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Transactions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Net spend"
@@ -208,7 +208,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
                 }
               }
             }

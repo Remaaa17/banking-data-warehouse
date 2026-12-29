@@ -1,11 +1,6 @@
 table CustomerHistory
 	lineageTag: 63ca76a7-99c8-5f58-aa03-ff8625266656
 
-	/// Customers with more than one version
-	measure 'Changed customers' = DISTINCTCOUNT('CustomerHistory'[CustomerId])
-		formatString: #,0
-		lineageTag: ef705da2-757a-5025-a0f2-0bbdc07157c1
-
 	column CustomerId
 		dataType: int64
 		formatString: 0

@@ -1,115 +1,52 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "t_hist",
+  "name": "c_cover",
   "position": {
     "x": 24,
     "y": 462,
-    "z": 7000,
+    "z": 14000,
     "height": 246,
     "width": 1232,
-    "tabOrder": 7000
+    "tabOrder": 14000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "areaChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CustomerHistory"
+                      "Entity": "Calendar"
                     }
                   },
-                  "Property": "CustomerId"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "CustomerHistory.CustomerId",
-              "nativeQueryRef": "CustomerId",
-              "active": true,
-              "displayName": "Customer"
-            },
+              "queryRef": "Calendar.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CustomerHistory"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "ValidFrom"
+                  "Property": "Transaction count"
                 }
               },
-              "queryRef": "CustomerHistory.ValidFrom",
-              "nativeQueryRef": "ValidFrom",
-              "active": true,
-              "displayName": "Valid from"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CustomerHistory"
-                    }
-                  },
-                  "Property": "ValidTo"
-                }
-              },
-              "queryRef": "CustomerHistory.ValidTo",
-              "nativeQueryRef": "ValidTo",
-              "active": true,
-              "displayName": "Valid to"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CustomerHistory"
-                    }
-                  },
-                  "Property": "IsCurrent"
-                }
-              },
-              "queryRef": "CustomerHistory.IsCurrent",
-              "nativeQueryRef": "IsCurrent",
-              "active": true,
-              "displayName": "Current"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CustomerHistory"
-                    }
-                  },
-                  "Property": "YearlyIncome"
-                }
-              },
-              "queryRef": "CustomerHistory.YearlyIncome",
-              "nativeQueryRef": "YearlyIncome",
-              "active": true,
-              "displayName": "Yearly income"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CustomerHistory"
-                    }
-                  },
-                  "Property": "CreditScore"
-                }
-              },
-              "queryRef": "CustomerHistory.CreditScore",
-              "nativeQueryRef": "CreditScore",
-              "active": true,
-              "displayName": "Credit score"
+              "queryRef": "_Measures.Transaction count",
+              "nativeQueryRef": "Transaction count"
             }
           ]
         }
@@ -121,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "CustomerHistory"
+                    "Entity": "Calendar"
                   }
                 },
-                "Property": "CustomerId"
+                "Property": "Month"
               }
             },
             "direction": "Ascending"
@@ -133,10 +70,51 @@
       }
     },
     "objects": {
-      "total": [
+      "dataPoint": [
         {
           "properties": {
-            "totals": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94203b'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4a0e1c'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -146,35 +124,61 @@
           }
         }
       ],
-      "columnHeaders": [
+      "valueAxis": [
         {
           "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6b1226'"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ffffff'"
-                    }
-                  }
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "bold": {
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "showMarker": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }
@@ -238,7 +242,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
                 }
               }
             }
@@ -271,7 +275,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer history: old and new versions'"
+                  "Value": "'Transactions in the warehouse by month'"
                 }
               }
             },

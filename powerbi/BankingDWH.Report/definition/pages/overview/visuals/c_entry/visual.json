@@ -4,13 +4,13 @@
   "position": {
     "x": 440,
     "y": 462,
-    "z": 11000,
+    "z": 23000,
     "height": 246,
     "width": 400,
-    "tabOrder": 11000
+    "tabOrder": 23000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "donutChart",
     "query": {
       "queryState": {
         "Category": {
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Transactions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Transaction count"
                 }
               },
-              "queryRef": "Transactions.Transaction count",
+              "queryRef": "_Measures.Transaction count",
               "nativeQueryRef": "Transaction count"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Transactions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Transaction count"
@@ -70,17 +70,13 @@
       }
     },
     "objects": {
-      "dataPoint": [
+      "legend": [
         {
           "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#94203b'"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -97,6 +93,13 @@
                 }
               }
             },
+            "labelStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Category, percent of total'"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
@@ -107,44 +110,31 @@
                   }
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "percentageLabelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
             }
           }
         }
       ],
-      "categoryAxis": [
+      "slices": [
         {
           "properties": {
-            "showAxisTitle": {
+            "innerRadiusRatio": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "62D"
                 }
               }
             }
@@ -208,7 +198,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
                 }
               }
             }
