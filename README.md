@@ -12,7 +12,9 @@ A SQL Server data warehouse for card transactions, customers and exchange rates.
 |---|---|
 | ![Fraud and errors](docs/dashboard/fraud.jpg) | ![Warehouse loads](docs/dashboard/loads.jpg) |
 
-![Risk and currency](docs/dashboard/risk.jpg)
+| Customers | Risk and currency |
+|---|---|
+| ![Customers](docs/dashboard/customers.jpg) | ![Risk and currency](docs/dashboard/risk.jpg) |
 
 | Page | What it answers |
 |---|---|
